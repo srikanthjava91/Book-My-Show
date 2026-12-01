@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Booking Details</title>
+
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+</head>
+
+<body>
+
+	<div class="container mt-5">
+
+		<h2>All Booking Details</h2>
+
+		<a href="/" class="btn btn-secondary">Home</a> <a href="/bookings/add"
+			class="btn btn-success"> New Booking </a>
+
+		<table class="table table-bordered table-striped mt-4">
+
+			<thead class="table-dark">
+
+				<tr>
+					<th>Booking ID</th>
+					<th>Customer Name</th>
+					<th>Mobile</th>
+					<th>Movie Name</th>
+					<th>Tickets</th>
+					<th>Total Amount</th>
+					<th>Booking Date</th>
+					<th>Action</th>
+				</tr>
+
+			</thead>
+
+			<tbody>
+
+				<tr th:each="booking : ${bookings}">
+
+					<td th:text="${booking.id}"></td>
+
+					<td th:text="${booking.customerName}"></td>
+
+					<td th:text="${booking.mobile}"></td>
+
+					<td th:text="${booking.movie.movieName}"></td>
+
+					<td th:text="${booking.seatsBooked}"></td>
+
+					<td th:text="${booking.totalAmount}"></td>
+
+					<td
+						th:text="${#temporals.format(booking.bookingDate, 'dd-MM-yyyy HH:mm')}"></td>
+
+					<td>
+
+						<form th:action="@{/bookings/cancel/{id}(id=${booking.id})}"
+							method="post">
+
+							<button type="submit" class="btn btn-danger btn-sm"
+								onclick="return confirm('Cancel this booking?')">
+								Cancel</button>
+
+						</form>
+
+					</td>
+
+				</tr>
+
+			</tbody>
+
+		</table>
+
+		<div th:if="${#lists.isEmpty(bookings)}" class="alert alert-info">
+			No bookings available.</div>
+
+	</div>
+
+</body>
+</html>
+
